@@ -1,0 +1,28 @@
+REM Title: Windows 11: Install and Boot from ReFS (24H2 and Later)
+REM Author: Darien Hawkins
+REM Channel: Darien's Tips
+REM Purpose: Passive reference for the recorded DiskPart partition preparation.
+REM Source: WIN11BREFS_Title-Script_20261211.txt
+REM Preparation date: 2026-12-11
+REM Tested environment: Darien's recorded Windows 11 24H2 build 26100.1742 installation; isolated Hyper-V Generation 2 VM; blank 480 GB virtual disk; original Microsoft media; NIC removed.
+REM Usage: Read README.md and COMMAND_REFERENCE.md. Enter the relevant command text interactively, one line at a time, in the stated shell after confirming the selected target.
+REM Safety: Every line in this file is commented. Do not treat it as an unattended diskpart /s script or remove all REM prefixes and run it blindly.
+REM Warning: FORMAT erases the selected partition. Disk 0 and Partition 3 identify this VM only. Recovery partition 4 is created from the trailing free region in this layout.
+REM Prerequisite: Windows Setup has created the initial GPT partitions on the blank disk. The Windows target is still NTFS before shrinking.
+REM Command Prompt opened from Windows Setup with Shift+F10:
+REM DISKPART
+REM DiskPart commands below preserve the final video's exact command order:
+REM SELECT DISK 0
+REM SELECT PARTITION 3
+REM DETAIL PART
+REM SHRINK DESIRED=2560
+REM FORMAT FS=REFS QUICK
+REM DETAIL PART
+REM CREATE PART PRIMARY
+REM FORMAT FS=NTFS QUICK
+REM SET ID="DE94BBA4-06D1-4D40-A16A-BFD50179D6AC"
+REM GPT ATTRIBUTES=0X8000000000000001
+REM DETAIL PART
+REM Return to Windows Setup, refresh the drive list, select the prepared Windows partition, and continue installation.
+REM Size note: 2560 is the DiskPart shrink amount in MB. CREATE PART PRIMARY has no SIZE argument; its size comes from the available region in this recorded layout.
+REM Support note: Observed Windows 11 and Server 2025 ReFS boot results are Darien's lab findings. The 2 GB recovery guidance cited in the video pertains to Windows Server 2028 Preview, not a universal client minimum.
